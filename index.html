@@ -32,47 +32,68 @@
   /* ══ STICKY PROGRESS DASHBOARD ══ */
   #progress-bar {
     position: sticky; top: 0; z-index: 100;
-    background: var(--navy);
-    padding: 10px 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #1c2b3a 0%, #0f1e2d 100%);
+    padding: 14px 24px 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
   }
   .prog-inner {
     max-width: 1060px; margin: 0 auto;
     display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 10px; align-items: center;
+    gap: 16px; align-items: stretch;
   }
-  .prog-subject { display: flex; flex-direction: column; gap: 4px; }
+  .prog-subject {
+    display: flex; flex-direction: column; gap: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: background 0.2s;
+  }
+  .prog-subject:hover { background: rgba(255,255,255,0.1); }
+
   .prog-label {
-    font-size: 10px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.8px; color: rgba(255,255,255,0.7);
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: rgba(255,255,255,0.6);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .prog-counts { font-size: 11px; color: rgba(255,255,255,0.55); }
-  .prog-track {
-    height: 8px; background: rgba(255,255,255,0.15);
-    border-radius: 4px; overflow: hidden; margin-top: 2px;
-  }
-  .prog-fill {
-    height: 100%; border-radius: 4px;
-    transition: width 0.4s ease;
-    width: 0%;
   }
   .prog-pct {
     font-family: 'DM Mono', monospace;
-    font-size: 14px; font-weight: 600; color: #fff;
-    margin-top: 2px;
+    font-size: 28px; font-weight: 600;
+    line-height: 1; letter-spacing: -1px;
   }
-  .fill-for  { background: #4caf82; }
-  .fill-for2 { background: #5badd4; }
-  .fill-math { background: #a07ee8; }
-  .fill-spa  { background: #e8905a; }
-  .fill-all  { background: linear-gradient(90deg, #4caf82, #a07ee8); }
+  .pct-for-color  { color: #4cdf9a; }
+  .pct-math-color { color: #b07ef8; }
+  .pct-spa-color  { color: #f0a060; }
+  .pct-all-color  { color: #ffffff; }
+  .prog-counts { font-size: 11.5px; color: rgba(255,255,255,0.45); }
+  .prog-track {
+    height: 6px; background: rgba(255,255,255,0.12);
+    border-radius: 3px; overflow: hidden; margin-top: 2px;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  .fill-for  { background: linear-gradient(90deg, #2d8a5e, #4cdf9a); }
+  .fill-math { background: linear-gradient(90deg, #6b3fc7, #b07ef8); }
+  .fill-spa  { background: linear-gradient(90deg, #c46020, #f0a060); }
+  .fill-all  { background: linear-gradient(90deg, #4cdf9a, #b07ef8); }
+
+  /* Overall card gets a subtle glow */
+  .prog-subject.overall {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.09);
+  }
 
   /* sync status */
   #sync-status {
-    text-align: center; font-size: 10px;
-    color: rgba(255,255,255,0.45); margin-top: 4px;
-    max-width: 1060px; margin: 4px auto 0;
+    text-align: center; font-size: 10.5px;
+    color: rgba(255,255,255,0.35); margin-top: 8px;
+    max-width: 1060px; margin: 8px auto 0;
+    letter-spacing: 0.3px;
   }
 
   /* ══ HEADER ══ */
@@ -218,7 +239,8 @@
   hr.divider { max-width: 1060px; margin: 24px auto; border: none; border-top: 1px solid var(--border); }
 
   @media (max-width: 700px) {
-    .prog-inner { grid-template-columns: repeat(2,1fr); }
+    .prog-inner { grid-template-columns: repeat(2,1fr); gap: 8px; }
+  #progress-bar { padding: 10px 16px 8px; }
     .sessions { grid-template-columns: 1fr; }
     .session { border-right: none !important; border-top: 1px solid var(--border); }
     .session:first-child { border-top: none; }
@@ -236,25 +258,25 @@
     <div class="prog-subject">
       <div class="prog-label">🔬 Forensics</div>
       <div class="prog-track"><div class="prog-fill fill-for" id="fill-for"></div></div>
-      <div class="prog-pct" id="pct-for">0%</div>
+      <div class="prog-pct pct-for-color" id="pct-for">0%</div>
       <div class="prog-counts" id="cnt-for">0 / 0 topics</div>
     </div>
     <div class="prog-subject">
       <div class="prog-label">📐 Math</div>
       <div class="prog-track"><div class="prog-fill fill-math" id="fill-math"></div></div>
-      <div class="prog-pct" id="pct-math">0%</div>
+      <div class="prog-pct pct-math-color" id="pct-math">0%</div>
       <div class="prog-counts" id="cnt-math">0 / 0 topics</div>
     </div>
     <div class="prog-subject">
       <div class="prog-label">🇪🇸 Spanish</div>
       <div class="prog-track"><div class="prog-fill fill-spa" id="fill-spa"></div></div>
-      <div class="prog-pct" id="pct-spa">0%</div>
+      <div class="prog-pct pct-spa-color" id="pct-spa">0%</div>
       <div class="prog-counts" id="cnt-spa">0 / 0 topics</div>
     </div>
-    <div class="prog-subject">
+    <div class="prog-subject overall">
       <div class="prog-label">✅ Overall</div>
       <div class="prog-track"><div class="prog-fill fill-all" id="fill-all"></div></div>
-      <div class="prog-pct" id="pct-all">0%</div>
+      <div class="prog-pct pct-all-color" id="pct-all">0%</div>
       <div class="prog-counts" id="cnt-all">0 / 0 topics</div>
     </div>
   </div>
