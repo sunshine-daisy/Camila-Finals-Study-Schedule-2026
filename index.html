@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camila's Final Exam Study Schedule — May 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f7f4f0;
+    --card: #ffffff;
+    --navy: #1c2b3a;
+    --border: #e0dbd3;
+    --text: #2a2a2a;
+    --muted: #6b6b6b;
+    --spa: #7c3d1e; --spa-lt: #fdf3ec; --spa-mid: #f0d5c0;
+    --for: #1a4a2e;  --for-lt: #eaf4ee;  --for-mid: #b8dfc5;
+    --for2: #1a3a4a; --for2-lt: #e8f2f7; --for2-mid: #b0d0e0;
+    --math: #3d1c7c; --math-lt: #f0ecfd; --math-mid: #c8b8f0;
+    --exam: #8b1a1a; --exam-lt: #fdf0f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg); color: var(--text);
+    padding: 36px 24px 100px;
+    font-size: 15px; line-height: 1.65;
+  }
+
+  /* ══ STICKY PROGRESS DASHBOARD ══ */
+  #progress-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 10px 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  }
+  .prog-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 10px; align-items: center;
+  }
+  .prog-subject { display: flex; flex-direction: column; gap: 4px; }
+  .prog-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: rgba(255,255,255,0.7);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .prog-counts { font-size: 11px; color: rgba(255,255,255,0.55); }
+  .prog-track {
+    height: 8px; background: rgba(255,255,255,0.15);
+    border-radius: 4px; overflow: hidden; margin-top: 2px;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .prog-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px; font-weight: 600; color: #fff;
+    margin-top: 2px;
+  }
+  .fill-for  { background: #4caf82; }
+  .fill-for2 { background: #5badd4; }
+  .fill-math { background: #a07ee8; }
+  .fill-spa  { background: #e8905a; }
+  .fill-all  { background: linear-gradient(90deg, #4caf82, #a07ee8); }
+
+  /* sync status */
+  #sync-status {
+    text-align: center; font-size: 10px;
+    color: rgba(255,255,255,0.45); margin-top: 4px;
+    max-width: 1060px; margin: 4px auto 0;
+  }
+
+  /* ══ HEADER ══ */
+  .page-header { max-width: 1060px; margin: 20px auto 10px; border-bottom: 3px solid var(--navy); padding-bottom: 16px; }
+  .header-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .page-header h1 { font-family: 'Libre Baskerville', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
+  .page-header p { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+
+  .info-box { max-width: 1060px; margin: 14px auto; border-radius: 6px; padding: 13px 16px; font-size: 14px; }
+  .info-box.amber { background: #fff8ec; border-left: 4px solid #c07a1a; }
+  .info-box.red   { background: var(--exam-lt); border-left: 4px solid var(--exam); }
+  .info-box.blue  { background: #eef4fd; border-left: 4px solid #2255aa; }
+  .info-box strong.amber { color: #8a5010; }
+  .info-box strong.red   { color: var(--exam); }
+  .info-box strong.blue  { color: #2255aa; }
+
+  .section-title { max-width: 1060px; margin: 32px auto 12px; font-size: 11px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+
+  .tbl-wrap { max-width: 1060px; margin: 0 auto 14px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; font-size: 13.5px; }
+  th { background: var(--navy); color: #fff; padding: 10px 13px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.3px; white-space: nowrap; }
+  td { padding: 9px 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafaf8; }
+
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
+  .pill-spa  { background: var(--spa-lt);  color: var(--spa);  border: 1px solid var(--spa-mid); }
+  .pill-for  { background: var(--for-lt);  color: var(--for);  border: 1px solid var(--for-mid); }
+  .pill-for2 { background: var(--for2-lt); color: var(--for2); border: 1px solid var(--for2-mid); }
+  .pill-math { background: var(--math-lt); color: var(--math); border: 1px solid var(--math-mid); }
+
+  .feasibility { max-width: 1060px; margin: 0 auto 16px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
+  .feasibility h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+  .subj-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .subj-row:last-child { margin-bottom: 0; }
+  .subj-name { width: 220px; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .bar-bg { flex: 1; height: 16px; background: #eee; border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; }
+  .bar-spa { background: var(--spa); } .bar-for { background: var(--for); }
+  .bar-for2 { background: var(--for2); } .bar-math { background: var(--math); }
+  .subj-hrs { width: 230px; font-size: 12.5px; color: var(--muted); text-align: right; flex-shrink: 0; }
+
+  .legend { max-width: 1060px; margin: 0 auto 14px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+  .legend-dot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; }
+
+  .phase-header { max-width: 1060px; margin: 30px auto 12px; display: flex; align-items: center; gap: 12px; }
+  .phase-badge { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 4px; white-space: nowrap; }
+  .phase-desc { font-size: 13.5px; color: var(--muted); }
+
+  /* ══ DAY CARD ══ */
+  .day-card { max-width: 1060px; margin: 0 auto 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+  .day-hdr { display: flex; align-items: center; gap: 10px; padding: 11px 18px; background: #edf0f5; border-bottom: 1px solid #d5dae5; flex-wrap: wrap; }
+  .day-date { font-family: 'DM Mono', monospace; font-size: 12.5px; color: var(--muted); min-width: 110px; }
+  .day-name { font-weight: 700; font-size: 15px; color: var(--navy); flex: 1; min-width: 200px; }
+  .day-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .day-window { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; color: var(--navy); background: #fff; border: 1px solid #c8d0e0; border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
+  .day-hrs { font-size: 12.5px; color: var(--muted); font-style: italic; white-space: nowrap; }
+  .day-flag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; white-space: nowrap; }
+  .flag-exam  { background: var(--exam-lt); color: var(--exam); border: 1px solid #f0c0c0; }
+  .flag-light { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+  .flag-today { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+  .flag-split { background: #f0f0ff; color: #3333aa; border: 1px solid #c0c0ee; }
+
+  .split-label { background: #f0f0ff; border-top: 1px solid #d0d0ee; border-bottom: 1px solid #d0d0ee; padding: 5px 18px; font-size: 11px; font-weight: 700; color: #3333aa; text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* ══ SESSION GRID ══ */
+  .sessions { display: grid; grid-template-columns: 1fr 1fr; }
+  .session { padding: 14px 16px; border-right: 1px solid var(--border); }
+  .session:last-child { border-right: none; }
+  .session.full { grid-column: 1 / -1; border-right: none; }
+  .session + .session:nth-child(3),
+  .session + .session + .session,
+  .session + .session + .session + .session { border-top: 1px solid var(--border); }
+
+  .sess-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .sess-duration { font-family: 'DM Mono', monospace; font-size: 24px; font-weight: 500; border: 2px solid; border-radius: 6px; padding: 3px 13px; line-height: 1.25; white-space: nowrap; flex-shrink: 0; }
+  .dur-for   { background: var(--for-lt);  border-color: var(--for-mid);  color: var(--for); }
+  .dur-for2  { background: var(--for2-lt); border-color: var(--for2-mid); color: var(--for2); }
+  .dur-math  { background: var(--math-lt); border-color: var(--math-mid); color: var(--math); }
+  .dur-spa   { background: var(--spa-lt);  border-color: var(--spa-mid);  color: var(--spa); }
+  .dur-exam  { background: var(--exam-lt); border-color: #f0c0c0;         color: var(--exam); }
+
+  .sess-meta { display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+  .sess-time { font-family: 'DM Mono', monospace; font-size: 17px; font-weight: 600; color: var(--navy); line-height: 1.2; }
+  .sess-label-text { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ══ STUDY BLOCK ══ */
+  .block { margin-bottom: 12px; padding: 11px 13px; border-radius: 7px; background: #fafaf8; border: 1px solid var(--border); transition: opacity 0.2s; }
+  .block:last-child { margin-bottom: 0; }
+
+  .block-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .tag-spa  { background: var(--spa-lt);  color: var(--spa);  border: 1px solid var(--spa-mid); }
+  .tag-for  { background: var(--for-lt);  color: var(--for);  border: 1px solid var(--for-mid); }
+  .tag-for2 { background: var(--for2-lt); color: var(--for2); border: 1px solid var(--for2-mid); }
+  .tag-math { background: var(--math-lt); color: var(--math); border: 1px solid var(--math-mid); }
+  .tag-exam { background: var(--exam-lt); color: var(--exam); border: 1px solid #f0c0c0; }
+
+  .block-heading { font-weight: 700; font-size: 14.5px; color: var(--text); }
+
+  /* ══ CHECKLIST ITEMS (per bullet) ══ */
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 5px 4px; border-radius: 4px;
+    transition: background 0.15s, opacity 0.2s;
+    cursor: pointer;
+  }
+  .checklist li:hover { background: rgba(0,0,0,0.03); }
+  .checklist li.done { opacity: 0.42; }
+  .checklist li.done .li-text { text-decoration: line-through; color: var(--muted); }
+
+  .checklist input[type="checkbox"] {
+    width: 18px; height: 18px; flex-shrink: 0;
+    margin-top: 2px; cursor: pointer;
+    accent-color: var(--navy);
+  }
+  .li-text { font-size: 13.5px; line-height: 1.5; }
+
+  /* block completion flash */
+  .block.all-done { border-color: #4caf82; background: #f0faf5; }
+
+  .exam-strip { padding: 10px 18px; background: var(--exam-lt); border-top: 1px solid #f0c0c0; display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+  .exam-strip strong { color: var(--exam); font-weight: 700; }
+
+  /* ══ REFERENCE ══ */
+  .ref-grid { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+  @media (min-width: 800px) { .ref-grid { grid-template-columns: repeat(4,1fr); } }
+  .ref-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .ref-hdr { padding: 11px 14px; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  .ref-hdr.s  { background: var(--spa-lt);  color: var(--spa); }
+  .ref-hdr.f  { background: var(--for-lt);  color: var(--for); }
+  .ref-hdr.f2 { background: var(--for2-lt); color: var(--for2); }
+  .ref-hdr.m  { background: var(--math-lt); color: var(--math); }
+  .ref-sec { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  .ref-sec:last-child { border-bottom: none; }
+  .ref-sec-t { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; }
+  .ref-sec ul { list-style: none; }
+  .ref-sec ul li { font-size: 13px; padding: 2px 0 2px 12px; position: relative; }
+  .ref-sec ul li::before { content: "•"; position: absolute; left: 0; color: var(--muted); }
+
+  hr.divider { max-width: 1060px; margin: 24px auto; border: none; border-top: 1px solid var(--border); }
+
+  @media (max-width: 700px) {
+    .prog-inner { grid-template-columns: repeat(3,1fr); }
+    .sessions { grid-template-columns: 1fr; }
+    .session { border-right: none !important; border-top: 1px solid var(--border); }
+    .session:first-child { border-top: none; }
+  }
+  @media print { body { padding: 12px; } #progress-bar { position: static; } .day-card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+  STICKY PROGRESS DASHBOARD
+══════════════════════════════════════ -->
+<div id="progress-bar">
+  <div class="prog-inner">
+    <div class="prog-subject">
+      <div class="prog-label">🔬 Forensics D1</div>
+      <div class="prog-track"><div class="prog-fill fill-for" id="fill-for"></div></div>
+      <div class="prog-pct" id="pct-for">0%</div>
+      <div class="prog-counts" id="cnt-for">0 / 0 topics</div>
+    </div>
+    <div class="prog-subject">
+      <div class="prog-label">🔬 Forensics D2</div>
+      <div class="prog-track"><div class="prog-fill fill-for2" id="fill-for2"></div></div>
+      <div class="prog-pct" id="pct-for2">0%</div>
+      <div class="prog-counts" id="cnt-for2">0 / 0 topics</div>
+    </div>
+    <div class="prog-subject">
+      <div class="prog-label">📐 Math</div>
+      <div class="prog-track"><div class="prog-fill fill-math" id="fill-math"></div></div>
+      <div class="prog-pct" id="pct-math">0%</div>
+      <div class="prog-counts" id="cnt-math">0 / 0 topics</div>
+    </div>
+    <div class="prog-subject">
+      <div class="prog-label">🇪🇸 Spanish</div>
+      <div class="prog-track"><div class="prog-fill fill-spa" id="fill-spa"></div></div>
+      <div class="prog-pct" id="pct-spa">0%</div>
+      <div class="prog-counts" id="cnt-spa">0 / 0 topics</div>
+    </div>
+    <div class="prog-subject">
+      <div class="prog-label">✅ Overall</div>
+      <div class="prog-track"><div class="prog-fill fill-all" id="fill-all"></div></div>
+      <div class="prog-pct" id="pct-all">0%</div>
+      <div class="prog-counts" id="cnt-all">0 / 0 topics</div>
+    </div>
+  </div>
+  <div id="sync-status">⏳ Loading saved progress…</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  HEADER
+══════════════════════════════════════ -->
+<div class="page-header">
+  <div class="header-eyebrow">Zionsville Community High School · Honors Forensic Science · Finite Math · Spanish</div>
+  <h1>🎓 Camila's Final Exam Study Schedule — May 2026</h1>
+  <p>4 exams · 13 study days · Session rhythm: <strong>50 min study → 10 min break</strong> · Check each topic as you complete it ✅</p>
+</div>
+
+<div class="info-box blue">
+  <strong class="blue">⏱ Every session: 50 minutes focused work → 10 minute real break</strong><br>
+  Real break = away from the desk — water, stretch, walk. Not phone scrolling. Check each bullet point ✅ as you finish it. Your progress saves automatically and you can pick up from any device.
+</div>
+
+<!-- ══════════════════════════════════════
+  EXAM CALENDAR
+══════════════════════════════════════ -->
+<div class="section-title">Camila's Exam Calendar</div>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Subject</th><th>Date</th><th>Day</th><th>Exam Time</th><th>Format</th><th>Priority</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="pill pill-spa">🇪🇸 Spanish</span></td><td>Fri May 22</td><td>Friday</td><td>8:00 AM</td><td>50 vocabulary words — spelling, meaning, use in context</td><td>🟡 Medium</td></tr>
+      <tr><td>2</td><td><span class="pill pill-for">🔬 Forensics Day 1</span></td><td>Tue May 26</td><td>Tuesday</td><td>8:00 AM</td><td>75 pts MC + 25 pts lab practical / short answer — Units 7, 8, 9</td><td>🔴 High</td></tr>
+      <tr><td>3</td><td><span class="pill pill-for2">🔬 Forensics Day 2</span></td><td>Wed May 27</td><td>Wednesday</td><td>8:00 AM</td><td>Continuation — Units 10, 11</td><td>🔴 High</td></tr>
+      <tr><td>4</td><td><span class="pill pill-math">📐 Finite Math</span></td><td>Thu May 28</td><td>Thursday</td><td>8:00 AM</td><td>26-problem review packet — Sets, Matrices, Graph Theory, Weighted Graphs</td><td>🔴 High</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════
+  FEASIBILITY
+══════════════════════════════════════ -->
+<div class="section-title">Time Allocation — by Subject</div>
+<div class="feasibility">
+  <h3>Time Needed vs. Available — Priority Order</h3>
+  <div class="subj-row"><div class="subj-name" style="color:var(--for)">🔬 Forensics (Units 7–9)</div><div class="bar-bg"><div class="bar-fill bar-for" style="width:90%"></div></div><div class="subj-hrs">Need ~8–9h · Starts Day 1 today ✅</div></div>
+  <div class="subj-row"><div class="subj-name" style="color:var(--for2)">🔬 Forensics (Units 10–11)</div><div class="bar-bg"><div class="bar-fill bar-for2" style="width:68%"></div></div><div class="subj-hrs">Need ~5–6h · Woven in from Day 5</div></div>
+  <div class="subj-row"><div class="subj-name" style="color:var(--math)">📐 Finite Math</div><div class="bar-bg"><div class="bar-fill bar-math" style="width:80%"></div></div><div class="subj-hrs">Need ~7–8h · Starts Day 4</div></div>
+  <div class="subj-row"><div class="subj-name" style="color:var(--spa)">🇪🇸 Spanish Vocab</div><div class="bar-bg"><div class="bar-fill bar-spa" style="width:32%"></div></div><div class="subj-hrs">Need ~3h · 25–30 min daily, always last</div></div>
+</div>
+<div class="info-box red"><strong class="red">🚨 Priority rule:</strong> Forensics and Math get the bulk of every day. Spanish = one short session per day, always at the end. Never skip Forensics or Math to do more Spanish.</div>
+
+<div class="legend" style="margin-top:16px;">
+  <span style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;">Legend:</span>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--for);"></div>Forensics Day 1 (U7–9)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--for2);"></div>Forensics Day 2 (U10–11)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--math);"></div>Finite Math</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--spa);"></div>Spanish</div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════
+  PHASE 1 · May 15–21
+══════════════════════════════════════ -->
+<div class="phase-header">
+  <div class="phase-badge">Phase 1 · May 15–21</div>
+  <div class="phase-desc">Forensics is the primary focus from Day 1 · Spanish runs as a short daily session · Math enters Day 4</div>
+</div>
+
+<!-- DAY 1 · Fri May 15 · 4–6 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Fri · May 15</div>
+    <div class="day-name">Day 1 — Forensics: Unit 7 First Pass + Spanish: Batch 1</div>
+    <div class="day-meta"><div class="day-window">4:00 – 6:00 PM</div><div class="day-hrs">2 hrs</div><div class="day-flag flag-today">STARTS TODAY</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:00 – 4:50 PM</div><div class="sess-label-text">Session 1 · Forensics</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 7 — Trace Evidence: First Contact</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d1-f1"><span class="li-text">Read the full Unit 7 vocab list — don't memorize yet, just absorb</span></li>
+          <li data-subject="for"><input type="checkbox" id="d1-f2"><span class="li-text">Refractive index + Becke line: what happens at the match point?</span></li>
+          <li data-subject="for"><input type="checkbox" id="d1-f3"><span class="li-text">Glass fractures: radial vs concentric — draw both and label them</span></li>
+          <li data-subject="for"><input type="checkbox" id="d1-f4"><span class="li-text">3R rule: how to determine direction of force from a radial fracture</span></li>
+          <li data-subject="for"><input type="checkbox" id="d1-f5"><span class="li-text">Write every term definition in your own words</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-spa">25 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:25 PM</div><div class="sess-label-text">After 10 min break · Spanish</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-spa">SPANISH</span><span class="block-heading">Words 1–17 · First pass</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d1-s1"><span class="li-text">Write each word, its meaning, and one example sentence</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d1-s2"><span class="li-text">Star any you're unsure about — revisit tomorrow</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d1-s3"><span class="li-text">Stop at 25 min — Spanish gets no more time today</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 2 · Sat May 16 · 8–10 AM + 5–7 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Sat · May 16</div>
+    <div class="day-name">Day 2 — Forensics: Unit 7 Deep + Unit 8 Preview · Spanish: Batch 2</div>
+    <div class="day-meta"><div class="day-window">8–10 AM + 5–7 PM</div><div class="day-hrs">5 hrs (split)</div><div class="day-flag flag-split">SPLIT DAY</div></div>
+  </div>
+  <div class="split-label">🌅 Morning Block · 8:00 – 10:00 AM</div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">8:00 – 8:50 AM</div><div class="sess-label-text">Session 1 · Forensics</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 7 — Hair Analysis (deep study)</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d2-f1"><span class="li-text">Hair structure: cuticle → cortex → medulla — draw the cross-section</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f2"><span class="li-text">4 medulla patterns — which do humans have? What's the medullary index?</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f3"><span class="li-text">3 cuticle scale patterns — which is human?</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f4"><span class="li-text">Human vs animal hair: key distinguishing features</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f5"><span class="li-text">How hair was removed: cut vs pulled vs naturally shed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">9:00 – 9:50 AM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 7 — Fibers + Practice Questions 1–5</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d2-f6"><span class="li-text">Natural fibers burn / synthetic fibers melt — explain why (keratin vs polymer)</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f7"><span class="li-text">Physical vs chemical properties of fibers</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f8"><span class="li-text">Answer Practice Q1: 4 medulla patterns, which humans have, medullary index</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f9"><span class="li-text">Answer Practice Q2: 3 cuticle scale patterns, which humans have</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f10"><span class="li-text">Answer Practice Q3: why synthetic fibers melt instead of burn</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f11"><span class="li-text">Answer Practice Q4: what happens at the match point in refractive index testing</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f12"><span class="li-text">Answer Practice Q5: how to determine direction of force from radial fracture (3R rule)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="split-label">🌆 Evening Block · 5:00 – 7:00 PM</div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:50 PM</div><div class="sess-label-text">Session 3 · Forensics</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 8 — Drugs &amp; Toxicology: First Pass</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d2-f13"><span class="li-text">4 drug categories: stimulants, depressants, hallucinogens, narcotics — examples of each</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f14"><span class="li-text">Neurotransmitters: how they affect nerve signaling</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f15"><span class="li-text">LD50: what does a high vs low number mean?</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f16"><span class="li-text">Physical vs psychological dependence — write the difference</span></li>
+          <li data-subject="for"><input type="checkbox" id="d2-f17"><span class="li-text">Controlled Substances Act: Schedule I–V — what does each level mean?</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-spa">30 min</div>
+        <div class="sess-meta"><div class="sess-time">6:00 – 6:30 PM</div><div class="sess-label-text">After 10 min break · Spanish</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-spa">SPANISH</span><span class="block-heading">Words 1–17 review + Words 18–34 first pass</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d2-s1"><span class="li-text">Batch 1 rapid recall — cover meanings, quiz yourself (10 min)</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d2-s2"><span class="li-text">Batch 2: write word → meaning → one sentence each (20 min)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 3 · Sun May 17 · 1–6 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Sun · May 17</div>
+    <div class="day-name">Day 3 — Forensics: Unit 8 Deep + Unit 9 Preview · Spanish: Batch 3</div>
+    <div class="day-meta"><div class="day-window">1:00 – 6:00 PM</div><div class="day-hrs">5 hrs</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">1:00 – 1:50 PM</div><div class="sess-label-text">Session 1 · Forensics</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 8 — Overdose, BAC, Opioids</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d3-f1"><span class="li-text">Stimulant overdose vs depressant/opioid overdose — mechanism + what to do (Q7)</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f2"><span class="li-text">Opioids + respiratory depression: how it works in the body</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f3"><span class="li-text">BAC: factors that DO affect it vs factors that don't (Q8)</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f4"><span class="li-text">Toxicity factors: dose, route of entry, chemical form</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">2:00 – 2:50 PM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 8 — IR Spectroscopy + Chromatography + Practice Qs 6–9</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d3-f5"><span class="li-text">IR spectroscopy: how it identifies unknown substances</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f6"><span class="li-text">Types of chromatography: TLC, paper, gas, HPLC — recognize each</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f7"><span class="li-text">Answer Practice Q6: high vs low LD50 explained</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f8"><span class="li-text">Answer Practice Q7: stimulant vs depressant/opioid overdose + response</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f9"><span class="li-text">Answer Practice Q8: factors affecting BAC</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f10"><span class="li-text">Answer Practice Q9: how IR spectroscopy identifies unknown substance</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f11"><span class="li-text">Unit 8 vocab self-quiz: cover term, say definition aloud</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">3:30 – 4:20 PM</div><div class="sess-label-text">After 40 min lunch · Session 3</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 9 — Death Investigation: First Pass</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d3-f12"><span class="li-text">Rigor mortis — what it is, when it occurs, what it tells investigators</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f13"><span class="li-text">Livor mortis — what it is, when it occurs, what it tells investigators</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f14"><span class="li-text">Algor mortis — body temp formula, what it tells investigators</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f15"><span class="li-text">Cause vs manner vs mechanism of death — write the difference (frequently confused)</span></li>
+          <li data-subject="for"><input type="checkbox" id="d3-f16"><span class="li-text">Purpose of forensic autopsy; anatomical terms: dorsal, ventral, proximal, distal</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-spa">30 min</div>
+        <div class="sess-meta"><div class="sess-time">4:30 – 5:00 PM</div><div class="sess-label-text">After 10 min break · Spanish</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-spa">SPANISH</span><span class="block-heading">Words 18–34 review + Words 35–50 first pass</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d3-s1"><span class="li-text">Batch 2 rapid recall — cover meanings, test yourself (10 min)</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d3-s2"><span class="li-text">Batch 3: word → meaning → sentence for all remaining words (20 min)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 4 · Mon May 18 · 4–8 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Mon · May 18</div>
+    <div class="day-name">Day 4 — Forensics: Unit 9 Deep + Math: Sets &amp; Matrices intro · Spanish</div>
+    <div class="day-meta"><div class="day-window">4:00 – 8:00 PM</div><div class="day-hrs">4 hrs · after school</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:00 – 4:50 PM</div><div class="sess-label-text">Session 1 · Forensics</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 9 — Entomology + TOD Estimation (deep)</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d4-f1"><span class="li-text">Insect succession: which insects arrive first, second, third to a body?</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f2"><span class="li-text">Blowfly lifecycle: egg → larva (1st, 2nd, 3rd instar) → pupa → adult</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f3"><span class="li-text">How insect evidence estimates TOD (Practice Q14)</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f4"><span class="li-text">Livor mortis: time since death AND body position/movement (Practice Q13)</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f5"><span class="li-text">Evaluate a suspect's timeline against TOD evidence</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:50 PM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Unit 9 — Practice Qs 11–14 + Units 7–9 Vocab Sweep</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d4-f6"><span class="li-text">Answer Q11: primary cause vs secondary cause vs mechanism vs manner of death</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f7"><span class="li-text">Answer Q12: how to estimate TOD using body temperature</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f8"><span class="li-text">Answer Q13: what livor mortis tells you about time since death and body position</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f9"><span class="li-text">Answer Q14: how insect evidence helps estimate TOD + blowfly lifecycle</span></li>
+          <li data-subject="for"><input type="checkbox" id="d4-f10"><span class="li-text">Rapid vocab sweep: every term from Units 7, 8, 9 — cover and say aloud</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">6:30 – 7:20 PM</div><div class="sess-label-text">After 40 min dinner · Math starts</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Sets &amp; Venn Diagrams (Qs 1–3) + Matrix Dimensions (Qs 4–6)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d4-m1"><span class="li-text">Q1: compute n(A), n(B), n(A∩B), n(A∪B) from the given sets</span></li>
+          <li data-subject="math"><input type="checkbox" id="d4-m2"><span class="li-text">Q2: identify where point x is in the Venn diagram (which region?)</span></li>
+          <li data-subject="math"><input type="checkbox" id="d4-m3"><span class="li-text">Q3: count elements in A′ from the diagram</span></li>
+          <li data-subject="math"><input type="checkbox" id="d4-m4"><span class="li-text">Q4: identify dimensions of the given matrix (rows × columns)</span></li>
+          <li data-subject="math"><input type="checkbox" id="d4-m5"><span class="li-text">Q5: dimensions of 1×2 multiplied by 2×3 matrix</span></li>
+          <li data-subject="math"><input type="checkbox" id="d4-m6"><span class="li-text">Q6: dimensions of 2×1 multiplied by 2×3 matrix (⚠️ impossible — why?)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-spa">25 min</div>
+        <div class="sess-meta"><div class="sess-time">7:30 – 7:55 PM</div><div class="sess-label-text">After 10 min break · Spanish</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-spa">SPANISH</span><span class="block-heading">Full 50-word rapid recall</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d4-s1"><span class="li-text">Cover meanings, go word by word — say aloud, don't write</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d4-s2"><span class="li-text">Star anything you hesitate on — extra reps tomorrow</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 5 · Tue May 19 · 4–8 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Tue · May 19</div>
+    <div class="day-name">Day 5 — Math: Matrices Deep + Forensics U10 Preview · Spanish</div>
+    <div class="day-meta"><div class="day-window">4:00 – 8:00 PM</div><div class="day-hrs">4 hrs · after school</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:00 – 4:50 PM</div><div class="sess-label-text">Session 1 · Math</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Matrix Operations — Addition &amp; Multiplication (Qs 7–9)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d5-m1"><span class="li-text">Q7: multiply the two 2×2 matrices — write every row × column step</span></li>
+          <li data-subject="math"><input type="checkbox" id="d5-m2"><span class="li-text">Q8: add the two 2×2 matrices</span></li>
+          <li data-subject="math"><input type="checkbox" id="d5-m3"><span class="li-text">Q9: multiply 2×2 by 3×3 matrix — result is 2×3; work each cell carefully</span></li>
+          <li data-subject="math"><input type="checkbox" id="d5-m4"><span class="li-text">Double-check all negative signs — this is where most errors happen</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:50 PM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Inverse Matrix + Application (Qs 10–11)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d5-m5"><span class="li-text">Q10 Step 1: set up coefficient matrix A and constants matrix B</span></li>
+          <li data-subject="math"><input type="checkbox" id="d5-m6"><span class="li-text">Q10 Step 2: find A⁻¹ (most time-consuming — write it out fully)</span></li>
+          <li data-subject="math"><input type="checkbox" id="d5-m7"><span class="li-text">Q10 Step 3: multiply A⁻¹ × B to get X (solution)</span></li>
+          <li data-subject="math"><input type="checkbox" id="d5-m8"><span class="li-text">Q11: matrix subtraction for fitness run times 1980 vs 1989</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">6:30 – 7:20 PM</div><div class="sess-label-text">After 40 min dinner · Forensics D2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Unit 10 — Forensic Anthropology: First Pass</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d5-f1"><span class="li-text">Axial vs appendicular skeleton — which bones belong to each?</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d5-f2"><span class="li-text">Bone types: long, short, flat, irregular, sesamoid — one example of each</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d5-f3"><span class="li-text">Sex determination: why is pelvis most reliable? subpubic angle</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d5-f4"><span class="li-text">Age from skull sutures — how does fusion help estimate age? (Q20)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d5-f5"><span class="li-text">Age from growth plate closure — what's the timeline?</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d5-f6"><span class="li-text">Note: Anthropology Reference Sheet will be provided on exam day</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-spa">25 min</div>
+        <div class="sess-meta"><div class="sess-time">7:30 – 7:55 PM</div><div class="sess-label-text">After 10 min break · Spanish</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-spa">SPANISH</span><span class="block-heading">Starred words only — targeted re-study</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d5-s1"><span class="li-text">Write each starred word 3× with meaning + sentence</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d5-s2"><span class="li-text">Spelling + meaning + sentence — all three, every time</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 6 · Wed May 20 · 4–5 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Wed · May 20</div>
+    <div class="day-name">Day 6 — Light Day: Forensics Weak Areas Only</div>
+    <div class="day-meta"><div class="day-window">4:00 – 5:00 PM</div><div class="day-hrs">1 hr</div><div class="day-flag flag-light">LIGHT DAY</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session full">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:00 – 4:50 PM</div><div class="sess-label-text">1 session only · skip Spanish today</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Units 7–9 — Targeted weak areas only</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d6-f1"><span class="li-text">Pull your red corrections and starred items from Days 2–4</span></li>
+          <li data-subject="for"><input type="checkbox" id="d6-f2"><span class="li-text">Re-answer those specific practice questions without notes</span></li>
+          <li data-subject="for"><input type="checkbox" id="d6-f3"><span class="li-text">If time remains: rapid vocab pass over all three units</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 7 · Thu May 21 · 4–6 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Thu · May 21</div>
+    <div class="day-name">Day 7 — Forensics U10 Deep + Spanish: Final Pre-Exam Review</div>
+    <div class="day-meta"><div class="day-window">4:00 – 6:00 PM</div><div class="day-hrs">2 hrs · after school</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:00 – 4:50 PM</div><div class="sess-label-text">Session 1 · Forensics D2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Unit 10 — Population Affinity, Height, What Bones Can/Cannot Tell You</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d7-f1"><span class="li-text">Population affinity: skull and bone features that differ across groups (Q19)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d7-f2"><span class="li-text">Height from long bone formula — how to calculate (Q18)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d7-f3"><span class="li-text">What CANNOT be determined from bones — common exam trap (Q17)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d7-f4"><span class="li-text">Human vs animal skeleton: key differences</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d7-f5"><span class="li-text">Answer Practice Q16: most reliable bone features for biological sex and why</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-spa">45 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:45 PM</div><div class="sess-label-text">After 10 min break · Spanish final</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-spa">SPANISH</span><span class="block-heading">Night-before-exam final review — all 50 words</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d7-s1"><span class="li-text">Cover everything, write from memory: spelling → meaning → sentence</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d7-s2"><span class="li-text">Re-study still-uncertain words only — 10 min max</span></li>
+          <li data-subject="spa"><input type="checkbox" id="d7-s3"><span class="li-text">Stop at 45 min. Rest is more valuable now than one more pass.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="exam-strip">⏰ <strong>EXAM TOMORROW (8 AM):</strong> Spanish — 50 vocabulary words · Eat a real breakfast · Sleep by 10 PM tonight.</div>
+</div>
+
+<hr class="divider">
+
+<!-- PHASE 2 · May 22–25 -->
+<div class="phase-header">
+  <div class="phase-badge">Phase 2 · May 22–25</div>
+  <div class="phase-desc">Spanish exam done ✅ · Full focus on Forensics (both days) and Math</div>
+</div>
+
+<!-- DAY 8 · Fri May 22 -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Fri · May 22</div>
+    <div class="day-name">Day 8 — 🇪🇸 SPANISH EXAM (8 AM) · Afternoon: Forensics U11 + Math Graph Theory</div>
+    <div class="day-meta"><div class="day-window">Exam 8 AM · Study 4:00–7:00 PM</div><div class="day-hrs">3 hrs post-exam</div><div class="day-flag flag-exam">EXAM DAY</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-exam">8:00 AM</div>
+        <div class="sess-meta"><div class="sess-time">Spanish Exam</div><div class="sess-label-text">Morning</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-exam">EXAM</span><span class="block-heading">Spanish Vocabulary Final · 8:00 AM</span></div>
+        <ul class="checklist">
+          <li data-subject="spa"><input type="checkbox" id="d8-e1"><span class="li-text">✅ Spanish exam completed!</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:00 – 4:50 PM</div><div class="sess-label-text">Session 1 · Forensics D2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Unit 11 — Documents &amp; Handwriting: First Pass</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d8-f1"><span class="li-text">Questioned document vs exemplar — write the difference (Q21)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d8-f2"><span class="li-text">Forgery types: blind, traced, simulated — what makes each different?</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d8-f3"><span class="li-text">Factors that influence handwriting (Q22)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d8-f4"><span class="li-text">Currency security features: microprinting, UV threads, color-shifting ink (Q23)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d8-f5"><span class="li-text">Tools used in document examination: UV light, stereoscope</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:50 PM</div><div class="sess-label-text">After 10 min break · Math</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Graph Theory: Königsberg problem + vertices/edges/degrees (Qs 12–17)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d8-m1"><span class="li-text">Q12: how many vertices and edges model the town situation?</span></li>
+          <li data-subject="math"><input type="checkbox" id="d8-m2"><span class="li-text">Q13: degree of vertex representing West Island</span></li>
+          <li data-subject="math"><input type="checkbox" id="d8-m3"><span class="li-text">Q14: degree of vertex representing East Island</span></li>
+          <li data-subject="math"><input type="checkbox" id="d8-m4"><span class="li-text">Q15: degree of vertex representing Up Town</span></li>
+          <li data-subject="math"><input type="checkbox" id="d8-m5"><span class="li-text">Q16: is Euler path from Downtown possible? Explain why or why not.</span></li>
+          <li data-subject="math"><input type="checkbox" id="d8-m6"><span class="li-text">Q17: cheapest trip across all bridges starting/ending Up Town</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="exam-strip">🔬 <strong>Forensics Day 1 in 4 days.</strong> Every afternoon session this weekend counts.</div>
+</div>
+
+<!-- DAY 9 · Sat May 23 · 8–10 AM + 5–7 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Sat · May 23</div>
+    <div class="day-name">Day 9 — Forensics: Full Units 7–9 Mock + Math: Euler &amp; Hamilton + Forensics U11</div>
+    <div class="day-meta"><div class="day-window">8–10 AM + 5–7 PM</div><div class="day-hrs">5 hrs (split)</div><div class="day-flag flag-split">SPLIT DAY</div></div>
+  </div>
+  <div class="split-label">🌅 Morning Block · 8:00 – 10:00 AM</div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">8:00 – 8:50 AM</div><div class="sess-label-text">Session 1 · Forensics mock</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Units 7–9 — Mock exam (Practice Qs 1–9, 11–14)</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d9-f1"><span class="li-text">Answer all Day 1 practice questions — 3 min per question, no notes</span></li>
+          <li data-subject="for"><input type="checkbox" id="d9-f2"><span class="li-text">Circle any you can't answer in time — these get targeted review in Session 2</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">9:00 – 9:50 AM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Units 7–9 — Missed questions + vocab final sweep</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d9-f3"><span class="li-text">Re-study only the questions you circled — no notes</span></li>
+          <li data-subject="for"><input type="checkbox" id="d9-f4"><span class="li-text">Rapid vocab: every term U7, U8, U9 — write definition, then check</span></li>
+          <li data-subject="for"><input type="checkbox" id="d9-f5"><span class="li-text">Lab practical prep: what would you be asked to identify? (hair, glass, fiber)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="split-label">🌆 Evening Block · 5:00 – 7:00 PM</div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">5:00 – 5:50 PM</div><div class="sess-label-text">Session 3 · Math</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Euler Circuits &amp; Paths + Hamilton Circuits (Qs 18–23)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d9-m1"><span class="li-text">Q18: is there an Euler circuit? (All vertices must be even degree)</span></li>
+          <li data-subject="math"><input type="checkbox" id="d9-m2"><span class="li-text">Q19: Euler path from G — check odd-degree vertex count first</span></li>
+          <li data-subject="math"><input type="checkbox" id="d9-m3"><span class="li-text">Q20: Euler path from A — same check, different starting vertex</span></li>
+          <li data-subject="math"><input type="checkbox" id="d9-m4"><span class="li-text">Q21: Hamilton circuit — visits every vertex exactly once (≠ Euler)</span></li>
+          <li data-subject="math"><input type="checkbox" id="d9-m5"><span class="li-text">Q22: must every Hamilton Circuit contain edge AB? Explain.</span></li>
+          <li data-subject="math"><input type="checkbox" id="d9-m6"><span class="li-text">Q23: does every Hamilton circuit contain edge DG? Explain.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">6:00 – 6:50 PM</div><div class="sess-label-text">After 10 min break · Forensics D2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Unit 11 — Chromatography + Rf Values (deep)</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d9-f6"><span class="li-text">Rf value formula: distance spot traveled ÷ distance solvent front (Q26)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d9-f7"><span class="li-text">Same Rf = likely same substance — what does different Rf mean? (Q27)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d9-f8"><span class="li-text">Ink analysis: what it can and cannot determine about a document</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d9-f9"><span class="li-text">How to compare questioned document to exemplar: use ≥4 handwriting features (Q24)</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d9-f10"><span class="li-text">Answer Practice Qs 21–27 in writing</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 10 · Sun May 24 · 10 AM–4 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Sun · May 24</div>
+    <div class="day-name">Day 10 — Forensics: Full U10–11 Mock + Math: Weighted Graphs</div>
+    <div class="day-meta"><div class="day-window">10:00 AM – 4:00 PM</div><div class="day-hrs">6 hrs</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">10:00 – 10:50 AM</div><div class="sess-label-text">Session 1 · Forensics D2 mock</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Units 10–11 — Mock exam (Practice Qs 16–20, 21–27)</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d10-f1"><span class="li-text">Answer all Day 2 practice questions — 3 min per question, no notes</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d10-f2"><span class="li-text">Circle anything you can't answer — addressed in Session 2</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">11:00 – 11:50 AM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Units 10–11 — Missed questions + vocab sweep</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d10-f3"><span class="li-text">Re-study only what you circled — no notes</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d10-f4"><span class="li-text">All U10 + U11 vocab: cover term, write definition, check</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d10-f5"><span class="li-text">Practice reading the Anthropology Reference Sheet — know what's on it</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">12:30 – 1:20 PM</div><div class="sess-label-text">After 40 min lunch · Math</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Weighted Graphs — Nearest Neighbor Algorithm (Qs 24, 26)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d10-m1"><span class="li-text">Q24: Nearest Neighbor from G — use distance table, step by step</span></li>
+          <li data-subject="math"><input type="checkbox" id="d10-m2"><span class="li-text">At each vertex: pick shortest unused edge to an unvisited vertex</span></li>
+          <li data-subject="math"><input type="checkbox" id="d10-m3"><span class="li-text">Return to start. Add all edge weights for total circuit weight.</span></li>
+          <li data-subject="math"><input type="checkbox" id="d10-m4"><span class="li-text">Q26: Nearest Neighbor from B — same algorithm, different start point</span></li>
+          <li data-subject="math"><input type="checkbox" id="d10-m5"><span class="li-text">Confirm: different starts = different circuits = different weights</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">1:30 – 2:20 PM</div><div class="sess-label-text">After 10 min break · Math</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Cheapest Link + Full Sets &amp; Matrices Review (Q25 + Qs 1–11)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d10-m6"><span class="li-text">Q25: sort ALL edges by weight from smallest to largest</span></li>
+          <li data-subject="math"><input type="checkbox" id="d10-m7"><span class="li-text">Add edges in order — no vertex of degree 3, no early circuit closure</span></li>
+          <li data-subject="math"><input type="checkbox" id="d10-m8"><span class="li-text">Re-work any Sets or Matrix problem you got wrong earlier</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session full">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">3:00 – 3:50 PM</div><div class="sess-label-text">After 40 min break · Forensics final vocab</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">All 5 Units — Final vocabulary sweep</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d10-f6"><span class="li-text">Units 7–9 vocab: cover → write → check every term</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d10-f7"><span class="li-text">Units 10–11 vocab: cover → write → check every term</span></li>
+          <li data-subject="for"><input type="checkbox" id="d10-f8"><span class="li-text">Last full Forensics vocabulary review before the exam</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 11 · Mon May 25 · 1–7 PM -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Mon · May 25</div>
+    <div class="day-name">Day 11 — Math: Full Review + Final Forensics Night-Before Consolidation</div>
+    <div class="day-meta"><div class="day-window">1:00 – 7:00 PM</div><div class="day-hrs">6 hrs</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">1:00 – 1:50 PM</div><div class="sess-label-text">Session 1 · Math</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Full 26-problem packet — timed run-through</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d11-m1"><span class="li-text">Work Q1 to Q26 in order — 4 min per problem maximum</span></li>
+          <li data-subject="math"><input type="checkbox" id="d11-m2"><span class="li-text">Skip and flag if stuck — do not spiral on one problem</span></li>
+          <li data-subject="math"><input type="checkbox" id="d11-m3"><span class="li-text">Identify which problems still need re-work in Session 2</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">2:00 – 2:50 PM</div><div class="sess-label-text">After 10 min break · Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Re-work flagged problems + supplemental practice</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d11-m4"><span class="li-text">Re-work every flagged problem from Session 1 — show all steps</span></li>
+          <li data-subject="math"><input type="checkbox" id="d11-m5"><span class="li-text">Extra matrix multiplication practice if Qs 7–9 still feel shaky</span></li>
+          <li data-subject="math"><input type="checkbox" id="d11-m6"><span class="li-text">Extra Nearest Neighbor / Cheapest Link if Qs 24–26 feel slow</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for">50 min</div>
+        <div class="sess-meta"><div class="sess-time">3:30 – 4:20 PM</div><div class="sess-label-text">After 40 min break · Forensics D1 final</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for">FORENSICS</span><span class="block-heading">Units 7–9 — Night-before Day 1 final review</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d11-f1"><span class="li-text">Every Practice Q 1–9, 11–14 — say answer aloud, then check it</span></li>
+          <li data-subject="for"><input type="checkbox" id="d11-f2"><span class="li-text">Anything still wrong: write the correct answer 3 times</span></li>
+          <li data-subject="for"><input type="checkbox" id="d11-f3"><span class="li-text">Visualize: glass fractures, hair structure, drug categories, TOD methods</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-for2">50 min</div>
+        <div class="sess-meta"><div class="sess-time">4:30 – 5:20 PM</div><div class="sess-label-text">After 10 min break · Forensics D2 final</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-for2">FORENSICS D2</span><span class="block-heading">Units 10–11 — Final review</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d11-f4"><span class="li-text">Every Practice Q 16–20, 21–27 — say answer aloud, then check it</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d11-f5"><span class="li-text">Rf formula: write it without looking, calculate a sample value</span></li>
+          <li data-subject="for2"><input type="checkbox" id="d11-f6"><span class="li-text">Pelvis vs skull for sex determination — say from memory with reasoning</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="exam-strip">🔬 <strong>FORENSICS DAY 1 TOMORROW (8 AM):</strong> Units 7, 8, 9 · 75 pts MC + 25 pts lab practical · Eat well · Sleep by 10 PM.</div>
+</div>
+
+<hr class="divider">
+
+<!-- PHASE 3 · May 26–28 -->
+<div class="phase-header">
+  <div class="phase-badge">Phase 3 · May 26–28</div>
+  <div class="phase-desc">Three exam days back to back · Post-exam afternoons used for Math final prep</div>
+</div>
+
+<!-- DAY 12 · Tue May 26 -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Tue · May 26</div>
+    <div class="day-name">Day 12 — 🔬 FORENSICS DAY 1 EXAM (8 AM) · Afternoon: Math Graph Theory re-work</div>
+    <div class="day-meta"><div class="day-window">Exam 8 AM · Study 12:00–4:00 PM</div><div class="day-hrs">4 hrs</div><div class="day-flag flag-exam">EXAM DAY</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-exam">8:00 AM</div>
+        <div class="sess-meta"><div class="sess-time">Forensics Day 1</div><div class="sess-label-text">Units 7, 8, 9</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-exam">EXAM</span><span class="block-heading">Forensics Semester II Final — Day 1 · 8:00 AM</span></div>
+        <ul class="checklist">
+          <li data-subject="for"><input type="checkbox" id="d12-e1"><span class="li-text">✅ Forensics Day 1 exam completed! Units 7, 8, 9 — TOD Reference Sheet provided.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">12:00 – 12:50 PM</div><div class="sess-label-text">After lunch · Math Session 1</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Graph Theory — full re-work (Qs 12–23)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d12-m1"><span class="li-text">Re-do every graph theory problem from scratch — not from memory of past answers</span></li>
+          <li data-subject="math"><input type="checkbox" id="d12-m2"><span class="li-text">Euler: check degree of every vertex before concluding path/circuit exists</span></li>
+          <li data-subject="math"><input type="checkbox" id="d12-m3"><span class="li-text">Hamilton: trace the circuit through the diagram carefully</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">1:00 – 1:50 PM</div><div class="sess-label-text">After 10 min break · Math Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Weighted Graphs re-work (Qs 24–26)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d12-m4"><span class="li-text">Re-do Qs 24–26 using the distance table — check circuit closes correctly</span></li>
+          <li data-subject="math"><input type="checkbox" id="d12-m5"><span class="li-text">Scan all 26 problems: anything still uncertain? Re-work those.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="exam-strip">🔬 <strong>FORENSICS DAY 2 TOMORROW (8 AM):</strong> Units 10, 11. Light 20-min mental review tonight — no new studying after 9 PM.</div>
+</div>
+
+<!-- DAY 13 · Wed May 27 -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Wed · May 27</div>
+    <div class="day-name">Day 13 — 🔬 FORENSICS DAY 2 EXAM (8 AM) · Afternoon: Math night-before final prep</div>
+    <div class="day-meta"><div class="day-window">Exam 8 AM · Study 1:00–5:00 PM</div><div class="day-hrs">4 hrs</div><div class="day-flag flag-exam">EXAM DAY</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-exam">8:00 AM</div>
+        <div class="sess-meta"><div class="sess-time">Forensics Day 2</div><div class="sess-label-text">Units 10, 11</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-exam">EXAM</span><span class="block-heading">Forensics Semester II Final — Day 2 · 8:00 AM</span></div>
+        <ul class="checklist">
+          <li data-subject="for2"><input type="checkbox" id="d13-e1"><span class="li-text">✅ Forensics Day 2 exam completed! Units 10, 11 — Anthropology Reference Sheet provided.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">1:00 – 1:50 PM</div><div class="sess-label-text">After lunch · Math Session 1</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Final pass: Sets + Matrices (Qs 1–11)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d13-m1"><span class="li-text">Re-work Qs 1–11 one final time — write every step</span></li>
+          <li data-subject="math"><input type="checkbox" id="d13-m2"><span class="li-text">Q10 (inverse matrix): most complex — label each step clearly</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="session">
+      <div class="sess-header">
+        <div class="sess-duration dur-math">50 min</div>
+        <div class="sess-meta"><div class="sess-time">2:00 – 2:50 PM</div><div class="sess-label-text">After 10 min break · Math Session 2</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-math">MATH</span><span class="block-heading">Final pass: Graph Theory + Weighted Graphs (Qs 12–26)</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d13-m3"><span class="li-text">Re-work Qs 12–26 one final time</span></li>
+          <li data-subject="math"><input type="checkbox" id="d13-m4"><span class="li-text">Nearest Neighbor and Cheapest Link: trace slowly on distance table</span></li>
+          <li data-subject="math"><input type="checkbox" id="d13-m5"><span class="li-text">Any still uncertain: write the concept, not just the answer</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="exam-strip">📐 <strong>FINITE MATH FINAL TOMORROW (8 AM).</strong> Stop studying by 9 PM. Eat a real dinner. Sleep.</div>
+</div>
+
+<!-- DAY 14 · Thu May 28 -->
+<div class="day-card">
+  <div class="day-hdr">
+    <div class="day-date">Thu · May 28</div>
+    <div class="day-name">Day 14 — 📐 FINITE MATH FINAL EXAM (8 AM) 🎉</div>
+    <div class="day-meta"><div class="day-window">8:00 AM · Last exam</div><div class="day-flag flag-exam">EXAM DAY</div></div>
+  </div>
+  <div class="sessions">
+    <div class="session full">
+      <div class="sess-header">
+        <div class="sess-duration dur-exam">8:00 AM</div>
+        <div class="sess-meta"><div class="sess-time">Finite Math Final</div><div class="sess-label-text">Read this the night before</div></div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="tag tag-exam">EXAM</span><span class="block-heading">Finite Math Final · 8:00 AM · 26 problems · Exam strategy</span></div>
+        <ul class="checklist">
+          <li data-subject="math"><input type="checkbox" id="d14-m1"><span class="li-text">Sets (Qs 1–3): do these first — fast and easy points</span></li>
+          <li data-subject="math"><input type="checkbox" id="d14-m2"><span class="li-text">Matrices (Qs 4–11): show all work — partial credit is real</span></li>
+          <li data-subject="math"><input type="checkbox" id="d14-m3"><span class="li-text">Graph theory (Qs 12–23): check vertex degrees before deciding Euler path/circuit</span></li>
+          <li data-subject="math"><input type="checkbox" id="d14-m4"><span class="li-text">Weighted graphs (Qs 24–26): use distance table row by row — do not rush</span></li>
+          <li data-subject="math"><input type="checkbox" id="d14-m5"><span class="li-text">✅ FINITE MATH FINAL EXAM COMPLETED! 🎉</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="exam-strip">🏁 <strong>LAST EXAM OF THE SEMESTER.</strong> You put in the work, Camila. Go show them! 🎉</div>
+</div>
+
+<hr class="divider">
+
+<!-- REFERENCE -->
+<div class="section-title">Quick Reference — Key Concepts per Subject</div>
+<div class="ref-grid">
+  <div class="ref-card">
+    <div class="ref-hdr s">🇪🇸 Spanish Vocab</div>
+    <div class="ref-sec"><div class="ref-sec-t">Study method</div><ul><li>25–30 min daily — always after Forensics/Math</li><li>Write word → spelling → meaning → sentence</li><li>Star uncertain words, revisit next session</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Exam · Fri May 22 · 8:00 AM</div><ul><li>50 words · spelling + meaning + use in context</li></ul></div>
+  </div>
+  <div class="ref-card">
+    <div class="ref-hdr f">🔬 Forensics — Day 1 (U7–9)</div>
+    <div class="ref-sec"><div class="ref-sec-t">Unit 7: Trace Evidence</div><ul><li>Becke line disappears at match point</li><li>Radial = from impact · 3R rule for direction</li><li>Human medullary index &lt; 1/3 · imbricate cuticle</li><li>Synthetic melts (polymer) · natural burns (keratin)</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Unit 8: Drugs &amp; Toxicology</div><ul><li>Low LD50 = high toxicity</li><li>Opioids → respiratory depression → overdose</li><li>BAC: weight, sex, food, rate of drinking</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Unit 9: Death Investigation</div><ul><li>Algor = temp drop · Rigor = stiffness · Livor = blood pooling</li><li>Blowfly first · egg → larva → pupa → adult</li><li>TOD Reference Sheet provided on exam</li></ul></div>
+  </div>
+  <div class="ref-card">
+    <div class="ref-hdr f2">🔬 Forensics — Day 2 (U10–11)</div>
+    <div class="ref-sec"><div class="ref-sec-t">Unit 10: Anthropology</div><ul><li>Pelvis most reliable for sex (wider subpubic angle = female)</li><li>Skull sutures fuse with age → estimate age</li><li>Height from long bones (formula on Reference Sheet)</li><li>Cannot determine: race, cause of death from bones alone</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Unit 11: Documents</div><ul><li>Questioned doc = unknown · Exemplar = known sample</li><li>Rf = distance spot ÷ distance solvent front</li><li>Same Rf = likely same substance</li><li>Currency: microprinting, UV threads, color-shifting ink</li></ul></div>
+  </div>
+  <div class="ref-card">
+    <div class="ref-hdr m">📐 Finite Math</div>
+    <div class="ref-sec"><div class="ref-sec-t">Sets (Q1–3)</div><ul><li>A∩B = in BOTH · A∪B = in EITHER · A′ = outside A</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Matrices (Q4–11)</div><ul><li>Multiply: inner dims must match; result = outer dims</li><li>Inverse: AX = B → X = A⁻¹B</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Graph Theory (Q12–23)</div><ul><li>Euler circuit: ALL even-degree vertices</li><li>Euler path: exactly 2 odd-degree vertices</li><li>Hamilton: every vertex exactly once</li></ul></div>
+    <div class="ref-sec"><div class="ref-sec-t">Weighted Graphs (Q24–26)</div><ul><li>Nearest Neighbor: shortest unused edge from current vertex</li><li>Cheapest Link: no degree 3, no early circuit closure</li></ul></div>
+  </div>
+</div>
+
+<div class="info-box amber" style="margin-top:18px;">
+  <strong class="amber">📝 When supplemental Math problems arrive:</strong> Prioritize extra Matrix Multiplication (Q7–9 style) and Nearest Neighbor / Cheapest Link (Q24–26 style). Slot into Day 9–10 Math sessions after finishing the 26-problem packet.
+</div>
+
+<!-- ══════════════════════════════════════
+  JAVASCRIPT — Progress + Sync
+══════════════════════════════════════ -->
+<script>
+// ── CONFIG ──────────────────────────────────────────────────
+// Paste your Google Apps Script Web App URL here after deployment:
+const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+const STUDENT_ID = 'camila';
+// ────────────────────────────────────────────────────────────
+
+// Subject mapping: checkbox id prefix → subject key
+// We use data-subject attribute on each <li>
+const SUBJECTS = {
+  for:  { label: '🔬 Forensics D1', fillId: 'fill-for',  pctId: 'pct-for',  cntId: 'cnt-for'  },
+  for2: { label: '🔬 Forensics D2', fillId: 'fill-for2', pctId: 'pct-for2', cntId: 'cnt-for2' },
+  math: { label: '📐 Math',         fillId: 'fill-math', pctId: 'pct-math', cntId: 'cnt-math' },
+  spa:  { label: '🇪🇸 Spanish',     fillId: 'fill-spa',  pctId: 'pct-spa',  cntId: 'cnt-spa'  },
+};
+
+let syncTimer = null;
+let pendingSync = {};
+
+// ── COLLECT ALL CHECKBOXES ───────────────────────────────────
+function getAllCheckboxes() {
+  return document.querySelectorAll('.checklist input[type="checkbox"]');
+}
+
+function getSubject(cb) {
+  return cb.closest('li').dataset.subject || 'other';
+}
+
+// ── UPDATE PROGRESS BARS ─────────────────────────────────────
+function updateProgress() {
+  const counts = { for: [0,0], for2: [0,0], math: [0,0], spa: [0,0] };
+  let totalDone = 0, totalAll = 0;
+
+  getAllCheckboxes().forEach(cb => {
+    const subj = getSubject(cb);
+    if (counts[subj]) {
+      counts[subj][1]++;
+      totalAll++;
+      if (cb.checked) { counts[subj][0]++; totalDone++; }
+    } else {
+      totalAll++;
+      if (cb.checked) totalDone++;
+    }
+  });
+
+  Object.entries(SUBJECTS).forEach(([key, cfg]) => {
+    const [done, total] = counts[key];
+    const pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById(cfg.fillId).style.width = pct + '%';
+    document.getElementById(cfg.pctId).textContent  = pct + '%';
+    document.getElementById(cfg.cntId).textContent  = `${done} / ${total} topics`;
+  });
+
+  const allPct = totalAll ? Math.round(totalDone / totalAll * 100) : 0;
+  document.getElementById('fill-all').style.width = allPct + '%';
+  document.getElementById('pct-all').textContent  = allPct + '%';
+  document.getElementById('cnt-all').textContent  = `${totalDone} / ${totalAll} topics`;
+}
+
+// ── BLOCK COMPLETION HIGHLIGHT ───────────────────────────────
+function checkBlockCompletion(cb) {
+  const block = cb.closest('.block');
+  if (!block) return;
+  const all = block.querySelectorAll('input[type="checkbox"]');
+  const done = block.querySelectorAll('input[type="checkbox"]:checked');
+  block.classList.toggle('all-done', all.length > 0 && done.length === all.length);
+}
+
+// ── LOCAL STORAGE ────────────────────────────────────────────
+function saveLocal(id, checked) {
+  try { localStorage.setItem('camila_' + id, checked ? '1' : '0'); } catch(e) {}
+}
+function loadLocal() {
+  getAllCheckboxes().forEach(cb => {
+    const val = localStorage.getItem('camila_' + cb.id);
+    if (val === '1') { cb.checked = true; cb.closest('li').classList.add('done'); }
+  });
+}
+
+// ── GOOGLE SHEETS SYNC ───────────────────────────────────────
+function setSyncStatus(msg) {
+  const el = document.getElementById('sync-status');
+  if (el) el.textContent = msg;
+}
+
+async function syncToSheet(payload) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') return;
+  try {
+    setSyncStatus('🔄 Saving…');
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ student: STUDENT_ID, updates: payload, ts: new Date().toISOString() })
+    });
+    setSyncStatus('✅ Saved · ' + new Date().toLocaleTimeString());
+  } catch(e) {
+    setSyncStatus('⚠️ Offline — progress saved locally');
+  }
+}
+
+async function loadFromSheet() {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+    loadLocal();
+    updateProgress();
+    getAllCheckboxes().forEach(cb => checkBlockCompletion(cb));
+    setSyncStatus('ℹ️ Local mode — configure Apps Script URL to sync across devices');
+    return;
+  }
+  try {
+    setSyncStatus('🔄 Loading saved progress…');
+    const res = await fetch(`${APPS_SCRIPT_URL}?student=${STUDENT_ID}&action=load`);
+    const data = await res.json();
+    if (data && data.progress) {
+      getAllCheckboxes().forEach(cb => {
+        if (data.progress[cb.id]) {
+          cb.checked = true;
+          cb.closest('li').classList.add('done');
+          saveLocal(cb.id, true);
+        }
+      });
+    }
+    setSyncStatus('✅ Progress loaded · ' + new Date().toLocaleTimeString());
+  } catch(e) {
+    loadLocal();
+    setSyncStatus('⚠️ Could not reach server — showing local progress');
+  }
+  updateProgress();
+  getAllCheckboxes().forEach(cb => checkBlockCompletion(cb));
+}
+
+function scheduleBatchSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    const payload = {...pendingSync};
+    pendingSync = {};
+    syncToSheet(payload);
+  }, 1500);
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Wire up every checkbox
+  getAllCheckboxes().forEach(cb => {
+    cb.addEventListener('change', () => {
+      const li = cb.closest('li');
+      li.classList.toggle('done', cb.checked);
+      saveLocal(cb.id, cb.checked);
+      pendingSync[cb.id] = cb.checked;
+      scheduleBatchSync();
+      updateProgress();
+      checkBlockCompletion(cb);
+    });
+    // Make clicking the text also toggle the checkbox
+    const li = cb.closest('li');
+    li.addEventListener('click', e => {
+      if (e.target !== cb) { cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); }
+    });
+  });
+
+  loadFromSheet();
+});
+</script>
+</body>
+</html>
