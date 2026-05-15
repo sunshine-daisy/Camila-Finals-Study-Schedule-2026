@@ -38,7 +38,7 @@
   }
   .prog-inner {
     max-width: 1060px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 10px; align-items: center;
   }
   .prog-subject { display: flex; flex-direction: column; gap: 4px; }
@@ -218,7 +218,7 @@
   hr.divider { max-width: 1060px; margin: 24px auto; border: none; border-top: 1px solid var(--border); }
 
   @media (max-width: 700px) {
-    .prog-inner { grid-template-columns: repeat(3,1fr); }
+    .prog-inner { grid-template-columns: repeat(2,1fr); }
     .sessions { grid-template-columns: 1fr; }
     .session { border-right: none !important; border-top: 1px solid var(--border); }
     .session:first-child { border-top: none; }
@@ -234,16 +234,10 @@
 <div id="progress-bar">
   <div class="prog-inner">
     <div class="prog-subject">
-      <div class="prog-label">🔬 Forensics D1</div>
+      <div class="prog-label">🔬 Forensics</div>
       <div class="prog-track"><div class="prog-fill fill-for" id="fill-for"></div></div>
       <div class="prog-pct" id="pct-for">0%</div>
       <div class="prog-counts" id="cnt-for">0 / 0 topics</div>
-    </div>
-    <div class="prog-subject">
-      <div class="prog-label">🔬 Forensics D2</div>
-      <div class="prog-track"><div class="prog-fill fill-for2" id="fill-for2"></div></div>
-      <div class="prog-pct" id="pct-for2">0%</div>
-      <div class="prog-counts" id="cnt-for2">0 / 0 topics</div>
     </div>
     <div class="prog-subject">
       <div class="prog-label">📐 Math</div>
@@ -1206,10 +1200,9 @@ const STUDENT_ID = 'camila';
 // Subject mapping: checkbox id prefix → subject key
 // We use data-subject attribute on each <li>
 const SUBJECTS = {
-  for:  { label: '🔬 Forensics D1', fillId: 'fill-for',  pctId: 'pct-for',  cntId: 'cnt-for'  },
-  for2: { label: '🔬 Forensics D2', fillId: 'fill-for2', pctId: 'pct-for2', cntId: 'cnt-for2' },
-  math: { label: '📐 Math',         fillId: 'fill-math', pctId: 'pct-math', cntId: 'cnt-math' },
-  spa:  { label: '🇪🇸 Spanish',     fillId: 'fill-spa',  pctId: 'pct-spa',  cntId: 'cnt-spa'  },
+  for:  { label: '🔬 Forensics', fillId: 'fill-for',  pctId: 'pct-for',  cntId: 'cnt-for'  },
+  math: { label: '📐 Math',      fillId: 'fill-math', pctId: 'pct-math', cntId: 'cnt-math' },
+  spa:  { label: '🇪🇸 Spanish',  fillId: 'fill-spa',  pctId: 'pct-spa',  cntId: 'cnt-spa'  },
 };
 
 let syncTimer = null;
@@ -1226,11 +1219,12 @@ function getSubject(cb) {
 
 // ── UPDATE PROGRESS BARS ─────────────────────────────────────
 function updateProgress() {
-  const counts = { for: [0,0], for2: [0,0], math: [0,0], spa: [0,0] };
+  const counts = { for: [0,0], math: [0,0], spa: [0,0] };
   let totalDone = 0, totalAll = 0;
 
   getAllCheckboxes().forEach(cb => {
-    const subj = getSubject(cb);
+    let subj = getSubject(cb);
+    if (subj === 'for2') subj = 'for'; // merge both Forensics into one
     if (counts[subj]) {
       counts[subj][1]++;
       totalAll++;
